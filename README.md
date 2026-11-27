@@ -10,14 +10,7 @@ Download `kw` for Linux, macOS or Windows (x86_64 or arm64) from the [releases](
 cargo install --git https://github.com/kern-werk/cli
 ```
 
-Release archives are signed with [cosign](https://github.com/sigstore/cosign) (keyless, from the release workflow). To verify one, download the archive and its `.sigstore.json` next to it:
-
-```sh
-cosign verify-blob kw-v0.1.0-x86_64-unknown-linux-musl.tar.gz \
-  --bundle kw-v0.1.0-x86_64-unknown-linux-musl.tar.gz.sigstore.json \
-  --certificate-identity-regexp '^https://github.com/kern-werk/cli/\.github/workflows/ci\.yml@refs/tags/v' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com
-```
+Release archives are signed with [cosign](https://github.com/sigstore/cosign) (keyless, from the release workflow). To verify one, download the archive and its `.sigstore.json` next to it.
 
 ## kw estimator
 
