@@ -1,0 +1,22 @@
+[package]
+name = "kw"
+version = "0.1.0"
+edition = "2024"
+description = "Kernwerk's command-line tool"
+license = "MIT"
+repository = "https://github.com/kern-werk/cli"
+
+[[bin]]
+name = "kw"
+path = "src/main.rs"
+
+[dependencies]
+bpaf = { version = "0.9.29", features = ["derive"] }
+onnx-stripper = { git = "https://github.com/kern-werk/onnx-stripper", rev = "0f21bc121a379a4abafa2501e9cc5453801e2ac0", version = "0.1.0" }
+serde_json = "1.0.154"
+ureq = { version = "3.5.2", default-features = false, features = ["rustls"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
